@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyFlow - Student Task Management System dashboard for tracking academic assignments, statuses, and upcoming seven-day deadlines.">
+  <title>StudyFlow — Student Task Management System</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <a href="#overview" class="brand" data-nav="overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
+              <path d="m9 9.5 2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">StudyFlow</span>
+            <span class="brand-tag">Academic Planner</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard sections">
+        <span class="nav-group-label">Workspace</span>
+        <button type="button" class="nav-item is-active" data-view="overview" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1.5"/>
+            <rect width="7" height="5" x="14" y="3" rx="1.5"/>
+            <rect width="7" height="9" x="14" y="12" rx="1.5"/>
+            <rect width="7" height="5" x="3" y="16" rx="1.5"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="assignments">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/>
+            <path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>
+          </svg>
+          <span>Assignments</span>
+          <span class="nav-badge" id="navTotalBadge">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="upcoming">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Next 7 Days</span>
+          <span class="nav-badge nav-badge--accent" id="navUpcomingBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="student-card">
+          <div class="student-avatar" aria-hidden="true">SF</div>
+          <div class="student-meta">
+            <p class="student-name">Student Workspace</p>
+            <p class="student-term">Fall Semester 2026</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <div class="main-wrapper">
+      <!-- Dashboard Header & Current Date Module -->
+      <header class="top-header" id="overview">
+        <div class="header-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="sidebarToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="6" y2="6"/>
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+          <div class="welcome-group">
+            <h1 class="welcome-title" id="welcomeGreeting">Welcome back, Student</h1>
+            <p class="welcome-subtitle">Track coursework statuses, active tasks, and upcoming 7-day deadlines at a glance.</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="date-pill" aria-label="Current system date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="4" rx="2"/>
+              <line x1="16" x2="16" y1="2" y2="6"/>
+              <line x1="8" x2="8" y1="2" y2="6"/>
+              <line x1="3" x2="21" y1="10" y2="10"/>
+            </svg>
+            <time id="currentDateDisplay" datetime="">Loading date...</time>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <!-- Summary KPI Cards Module -->
+        <section class="summary-grid" aria-label="Assignment summary metrics">
+          <button type="button" class="kpi-card" data-filter="all" aria-pressed="false">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Assignments</span>
+              <span class="kpi-icon kpi-icon--total" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                  <path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="totalCount">0</div>
+            <p class="kpi-hint">All tracked coursework</p>
+          </button>
+
+          <button type="button" class="kpi-card" data-filter="active" aria-pressed="false">
+            <div class="kpi-top">
+              <span class="kpi-label">Pending Tasks</span>
+              <span class="kpi-icon kpi-icon--pending" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 8v4l2.5 2.5"/>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="pendingCount">0</div>
+            <p class="kpi-hint">Pending &amp; in progress</p>
+          </button>
+
+          <button type="button" class="kpi-card" data-filter="Completed" aria-pressed="false">
+            <div class="kpi-top">
+              <span class="kpi-label">Completed Tasks</span>
+              <span class="kpi-icon kpi-icon--completed" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <path d="m9 11 3 3L22 4"/>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="completedCount">0</div>
+            <p class="kpi-hint">Submitted &amp; finished</p>
+          </button>
+
+          <button type="button" class="kpi-card" data-filter="upcoming" aria-pressed="false">
+            <div class="kpi-top">
+              <span class="kpi-label">Upcoming Deadlines</span>
+              <span class="kpi-icon kpi-icon--upcoming" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 2v4"/><path d="M16 2v4"/>
+                  <rect width="18" height="18" x="3" y="4" rx="2"/>
+                  <path d="M3 10h18"/>
+                  <path d="M12 14v4"/><path d="M12 14h.01"/>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="upcomingCount">0</div>
+            <p class="kpi-hint">Due within next 7 days</p>
+          </button>
+        </section>
+
+        <!-- Primary Workspace Grid: Assignments Table + Upcoming Deadlines Panel -->
+        <div class="content-grid" id="contentGrid">
+          <!-- Assignments Table Module -->
+          <section class="panel assignments-panel" id="assignmentsSection" aria-labelledby="assignmentsHeading">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2 class="panel-title" id="assignmentsHeading">Assignments</h2>
+                <p class="panel-subtitle" id="tableFilterStatus">Showing all assignments</p>
+              </div>
+
+              <div class="panel-actions">
+                <div class="filter-pills" role="group" aria-label="Filter assignments by status">
+                  <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+                  <button type="button" class="filter-pill" data-filter="Pending">Pending</button>
+                  <button type="button" class="filter-pill" data-filter="In Progress">In Progress</button>
+                  <button type="button" class="filter-pill" data-filter="Completed">Completed</button>
+                </div>
+                <button type="button" class="btn-view-all" id="viewAllBtn" aria-expanded="false">
+                  <span>View All</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="assignments-table" id="assignmentsTable">
+                <thead>
+                  <tr>
+                    <th scope="col">Assignment Name</th>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Due Date</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="assignmentsBody">
+                  <tr data-id="asg-1" data-due-date="2026-12-15" data-status="In Progress">
+                    <td class="cell-name" data-label="Assignment">
+                      <span class="assignment-title">Database Normalization Lab</span>
+                    </td>
+                    <td class="cell-subject" data-label="Subject">
+                      <span class="subject-chip">Database Systems</span>
+                    </td>
+                    <td class="cell-date" data-label="Due Date">Dec 15, 2026</td>
+                    <td class="cell-status" data-label="Status">
+                      <span class="status-badge status-in-progress">In Progress</span>
+                    </td>
+                  </tr>
+                  <tr data-id="asg-2" data-due-date="2026-12-17" data-status="Pending">
+                    <td class="cell-name" data-label="Assignment">
+                      <span class="assignment-title">Binary Search Tree Implementation</span>
+                    </td>
+                    <td class="cell-subject" data-label="Subject">
+                      <span class="subject-chip">Data Structures</span>
+                    </td>
+                    <td class="cell-date" data-label="Due Date">Dec 17, 2026</td>
+                    <td class="cell-status" data-label="Status">
+                      <span class="status-badge status-pending">Pending</span>
+                    </td>
+                  </tr>
+                  <tr data-id="asg-3" data-due-date="2026-12-18" data-status="Completed">
+                    <td class="cell-name" data-label="Assignment">
+                      <span class="assignment-title">REST API Security Review</span>
+                    </td>
+                    <td class="cell-subject" data-label="Subject">
+                      <span class="subject-chip">Web Engineering</span>
+                    </td>
+                    <td class="cell-date" data-label="Due Date">Dec 18, 2026</td>
+                    <td class="cell-status" data-label="Status">
+                      <span class="status-badge status-completed">Completed</span>
+                    </td>
+                  </tr>
+                  <tr data-id="asg-4" data-due-date="2026-12-20" data-status="In Progress">
+                    <td class="cell-name" data-label="Assignment">
+                      <span class="assignment-title">Linear Regression Case Study</span>
+                    </td>
+                    <td class="cell-subject" data-label="Subject">
+                      <span class="subject-chip">Artificial Intelligence</span>
+                    </td>
+                    <td class="cell-date" data-label="Due Date">Dec 20, 2026</td>
+                    <td class="cell-status" data-label="Status">
+                      <span class="status-badge status-in-progress">In Progress</span>
+                    </td>
+                  </tr>
+                  <tr data-id="asg-5" data-due-date="2026-12-22" data-status="Pending">
+                    <td class="cell-name" data-label="Assignment">
+                      <span class="assignment-title">CPU Scheduling Simulation</span>
+                    </td>
+                    <td class="cell-subject" data-label="Subject">
+                      <span class="subject-chip">Operating Systems</span>
+                    </td>
+                    <td class="cell-date" data-label="Due Date">Dec 22, 2026</td>
+                    <td class="cell-status" data-label="Status">
+                      <span class="status-badge status-pending">Pending</span>
+                    </td>
+                  </tr>
+                  <tr data-id="asg-6" data-due-date="2026-12-10" data-status="Completed">
+                    <td class="cell-name" data-label="Assignment">
+                      <span class="assignment-title">Software Requirements Specification</span>
+                    </td>
+                    <td class="cell-subject" data-label="Subject">
+                      <span class="subject-chip">Software Engineering</span>
+                    </td>
+                    <td class="cell-date" data-label="Due Date">Dec 10, 2026</td>
+                    <td class="cell-status" data-label="Status">
+                      <span class="status-badge status-completed">Completed</span>
+                    </td>
+                  </tr>
+                  <tr data-id="asg-7" data-due-date="2026-12-29" data-status="Pending">
+                    <td class="cell-name" data-label="Assignment">
+                      <span class="assignment-title">TCP Congestion Control Report</span>
+                    </td>
+                    <td class="cell-subject" data-label="Subject">
+                      <span class="subject-chip">Computer Networks</span>
+                    </td>
+                    <td class="cell-date" data-label="Due Date">Dec 29, 2026</td>
+                    <td class="cell-status" data-label="Status">
+                      <span class="status-badge status-pending">Pending</span>
+                    </td>
+                  </tr>
+                  <tr data-id="asg-8" data-due-date="2027-01-04" data-status="In Progress">
+                    <td class="cell-name" data-label="Assignment">
+                      <span class="assignment-title">Neural Network Activation Essay</span>
+                    </td>
+                    <td class="cell-subject" data-label="Subject">
+                      <span class="subject-chip">Machine Learning</span>
+                    </td>
+                    <td class="cell-date" data-label="Due Date">Jan 4, 2027</td>
+                    <td class="cell-status" data-label="Status">
+                      <span class="status-badge status-in-progress">In Progress</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="empty-state is-hidden" id="tableEmptyState">
+                <p>No assignments match the selected filter.</p>
+                <button type="button" class="btn-reset-filter" id="resetFilterBtn">Show all assignments</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Upcoming Deadlines Panel (Next 7 Days) -->
+          <aside class="panel deadlines-panel" id="upcomingSection" aria-labelledby="deadlinesHeading">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h2 class="panel-title" id="deadlinesHeading">Upcoming Deadlines</h2>
+                <p class="panel-subtitle">Non-completed tasks due in the next 7 days</p>
+              </div>
+              <span class="window-tag" id="upcomingWindowTag">7-Day Window</span>
+            </div>
+
+            <ul class="deadlines-list" id="upcomingDeadlinesList" aria-live="polite">
+              <!-- Populated dynamically by app.js from assignment rows -->
+            </ul>
+
+            <div class="empty-state is-hidden" id="deadlinesEmptyState">
+              <p>No non-completed assignments due in the next 7 days.</p>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modular Client-Side Logic -->
+  <script src="app.js" defer></script>
+</body>
+</html>
